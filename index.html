@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Surprise for Rahul ❤️</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Background decorations -->
+    <div class="floating-heart heart-one">💗</div>
+    <div class="floating-heart heart-two">💕</div>
+    <div class="floating-heart heart-three">🌸</div>
+    <div class="floating-heart heart-four">💖</div>
+
+    <!-- Main PIN container -->
+    <div class="pin-container" id="pinScreen">
+
+        <div class="birthday-icon">🎂</div>
+
+        <h1>Hello Yajamanre!</h1>
+
+        <h2>I have a surprise for you...</h2>
+
+        <div class="first-meet-clue">
+    <h2>One Special Memory ❤️</h2>
+
+    <p>
+        Before you enter, let's see how well you remember
+        our beautiful beginning. 🥹
+    </p>
+
+    <p>
+        Do you remember the date when we first met? 
+        Think carefully, Yajamanre! 😂❤️
+    </p>
+
+    <p class="clue-hint">
+        That special date is the key to your surprise! 🔐
+    </p>
+</div>
+
+        <!-- PIN display -->
+        <div class="pin-display">
+
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+
+        </div>
+
+        <!-- Number keypad -->
+        <div class="keypad">
+
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+
+            <button class="clear-btn" onclick="clearPIN()">
+                Clear
+            </button>
+
+            <button onclick="addNumber('0')">0</button>
+
+            <button class="delete-btn" onclick="deleteNumber()">
+                ⌫
+            </button>
+
+        </div>
+
+        <!-- Unlock button -->
+        <button class="unlock-btn" onclick="checkPIN()">
+            Unlock My Surprise ❤️
+        </button>
+
+        <p id="message"></p>
+
+        <p class="footer">
+            Made with love, only for you Yajamanre 🌷
+        </p>
+
+    </div>
+
+    <!-- Birthday Welcome Screen -->
+    <section id="welcomeScreen" class="welcome-screen" style="display: none;">
+
+        <div class="welcome-content">
+            <div class="birthday-icon">🎂</div>
+
+            <h1>Happy Birthday, Rahul! ❤️</h1>
+
+            <p class="welcome-text">
+                Today is all about you, Yajamanre!
+            </p>
+
+            <p>
+                I have prepared something special for you.
+                Are you ready for the surprises? 💗
+            </p>
+
+            <button onclick="showNextSurprise()">
+                Let's Begin 💕
+            </button>
+        </div>
+
+    </section>
+
+
+<!-- Balloon Surprise Screen -->
+<section id="balloonScreen" class="balloon-screen" style="display: none;">
+
+    <div class="balloon-content">
+
+        <h1>Pop the Balloons, Yajamanre! 🎈</h1>
+
+        <p>Each balloon has a little message for you. 💗</p>
+
+        <div class="balloon-container">
+
+            <button class="balloon" onclick="popBalloon(0)">🎈</button>
+
+            <button class="balloon" onclick="popBalloon(1)">🎈</button>
+
+            <button class="balloon" onclick="popBalloon(2)">🎈</button>
+
+            <button class="balloon" onclick="popBalloon(3)">🎈</button>
+
+        </div>
+
+        <div id="balloonMessage"></div>
+
+        <p id="balloonProgress">Pop all 4 balloons! 💕</p>
+
+        <button id="memoryButton" onclick="showMemories()" style="display: none;">
+            See Our Sweet Memories ❤️
+        </button>
+
+    </div>
+
+</section>
+  
+
+<!-- Our Sweet Memories Screen -->
+<section id="memoryScreen" class="memory-screen" style="display: none;">
+
+    <div class="memory-content">
+
+        <h1>Our Little World ❤️</h1>
+
+        <p>Some moments become memories, and some people become home. 🥹</p>
+
+        <div class="memory-gallery">
+
+            <div class="memory-card">
+                <img src="images\memories\jatre memory1.jpeg" alt="Our memory 1">
+                <p>our first jatre date ❤️</p>
+            </div>
+
+            <div class="memory-card">
+                <img src="images\memories\movie memory2.jpeg" alt="Our memory 2">
+                <p> movie date🥰</p>
+            </div>
+
+            <div class="memory-card">
+                <img src="images\memories\1st birthday memory3.jpeg" alt="Our memory 3">
+                <p>birthday celebration memory</p>
+            </div>
+
+            <div class="memory-card">
+                <img src="images\memories\our 1st function memory4.jpeg" alt="Our memory 4">
+                <p>our first function💗</p>
+            </div>
+
+        </div>
+
+        <button onclick="showNextMemorySurprise()">
+            One More Surprise 💕
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Birthday Cake Screen -->
+<section id="cakeScreen" class="cake-screen" style="display: none;">
+
+    <div class="cake-content">
+
+        <h1>A Little Birthday Wish! 🎂</h1>
+
+        <p>Make a wish, Yajamanre! Close your eyes and click the candle. ❤️</p>
+
+        <div class="cake">
+            <div class="candle">
+    <div class="wick"></div>
+    <div id="flame" class="flame"></div>
+    <div class="wax-drip drip-one"></div>
+    <div class="wax-drip drip-two"></div>
+</div>
+
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+        </div>
+
+        <button id="blowButton" onclick="blowCandle()">
+            Blow the Candle 💨
+        </button>
+
+        <h2 id="cakeMessage"></h2>
+
+    </div>
+
+</section>
+<!-- Final Surprise Section -->
+
+<section id="foreverSection" class="forever-section" style="display: none;">
+
+    <div class="forever-card">
+
+        <div class="forever-heart">❤️</div>
+
+        <h1>One Last Question, Rahul...</h1>
+
+        <p class="forever-question">
+            Will you be my annoying person forever? 🥺❤️
+        </p>
+
+        <p class="forever-subtitle">
+            Think carefully... because I'm not accepting NO! 😂
+        </p>
+
+        <div class="forever-buttons">
+
+            <button id="yesBtn" onclick="sayYes()">
+                YES ❤️
+            </button>
+
+            <button id="noBtn" onclick="moveNoButton()">
+                NO 😏
+            </button>
+
+        </div>
+
+        <div id="foreverMessage" class="forever-message" style="display: none;">
+
+            <h2>YAYYYYY! 🥹❤️</h2>
+
+            <p>I knew you would say YES! 😘</p>
+
+            <p>
+                Congratulations Yajamanre! You are officially
+                stuck with me forever. 😂❤️
+            </p>
+
+            <p>
+                No returns, no exchanges and no cancellation! 🤭
+            </p>
+
+            <h3>I LOVE YOU, MY FOREVER PERSON! ❤️</h3>
+
+            <div class="final-hearts">💕💖💗💞</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- Connect JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
