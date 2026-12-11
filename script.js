@@ -2,7 +2,7 @@
 // Temporary four-digit PIN
 // We will replace this with your special date.
 
-const secretPIN = "2507";
+const secretPIN = "2708";
 
 // Store the numbers entered by Rahul
 let enteredPIN = "";
